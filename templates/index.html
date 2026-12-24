@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CinemaGo</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <header>
+    <b>🎬 CinemaGo</b>
+    <span>{{ user }} · <a href="/logout">Шығу</a></span>
+  </header>
+  <form class="card" method="post">
+    <h1>{{ show.film }}</h1>
+    <p>Бүгін {{ show.time }} · Зал {{ show.hall }}</p>
+    <div class="screen">ЭКРАН</div>
+    <div class="seats">
+      {% for n, busy in seats.items() %}
+      <label class="seat {{ 'vip' if n > 24 }} {{ 'busy' if busy }}">
+        <input type="radio" name="seat" value="{{ n }}"><span>{{ n }}</span>
+      </label>
+      {% endfor %}
+    </div>
+    <p>Жай 1500 тг · <span class="purple">VIP 3000 тг</span> · сұр — бос емес</p>
+    <input name="number" placeholder="Немесе орын нөмірін жазыңыз">
+    <button>Брондау</button>
+    <p class="message">{{ message }}</p>
+  </form>
+</body>
+</html>

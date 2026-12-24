@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CinemaGo</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <form class="card auth" method="post">
+    <h1>🎬 CinemaGo</h1>
+    <p>Жүйеге кіру немесе тіркелу</p>
+    <input name="login" placeholder="Логин" required>
+    <input name="password" type="password" placeholder="Құпиясөз (кемінде 6)" required>
+    <p class="error">{{ error }}</p>
+    <button name="action" value="login">Кіру</button>
+    <button name="action" value="register" class="ghost">Тіркелу</button>
+  </form>
+</body>
+</html>
