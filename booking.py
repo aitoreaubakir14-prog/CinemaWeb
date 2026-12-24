@@ -1,2 +1,5 @@
 def select_seat(seats, number):
-    return "Брондау әлі қосылмаған"
+    if number not in seats:
+        return "Мұндай орын жоқ"
+    seats[number] = True
+    return "Орын брондалды"
